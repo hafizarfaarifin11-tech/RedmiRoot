@@ -1,15 +1,15 @@
 plugins {
-    id 'com.android.application' version '8.0.0' // Pastikan versi ini cocok dengan SDK Anda
-}
+    id 'com.android.application' version '8.0.0'
 }
 
 android {
-    namespace 'com.example.redmiroot'
-    compileSdk 30 // Android 11 (Kompatibel dengan Android 7.1.2)
+    namespace 'com.redmi.root' // Pastikan namespace sesuai dengan package di AndroidManifest
+    
+    compileSdk 30
 
     defaultConfig {
-        applicationId "com.example.redmiroot"
-        minSdk 25 // Android 7.0 Nougat
+        applicationId "com.redmi.root"
+        minSdk 21 // Sesuaikan dengan kebutuhan Anda
         targetSdk 30
         versionCode 1
         versionName "1.0"
@@ -18,9 +18,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-        }
-        debug {
-            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     compileOptions {
@@ -34,5 +32,4 @@ dependencies {
     implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.9.0'
-    }
 }
