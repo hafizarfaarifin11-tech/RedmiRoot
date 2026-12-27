@@ -17,13 +17,14 @@ jobs:
           java-version: '17'
 
       - name: Setup Gradle
-        # Ini akan mendeteksi gradle-wrapper.properties Anda dan menyiapkan lingkungan
+        # Ini akan mendeteksi gradle-wrapper.properties Anda secara otomatis
         uses: gradle/gradle-build-action@v2
 
-      - name: Make gradlew executable
+      - name: Make gradlew executable (jika ada)
         run: chmod +x ./gradlew || true
 
       - name: Build Debug APK
+        # Jika gradlew tidak ada, action di atas akan menanganinya atau kita bisa pakai gradle langsung
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
