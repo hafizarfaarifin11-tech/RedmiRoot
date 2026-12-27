@@ -9,20 +9,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Set up JDK 17
+      - name: Setup Java
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
           distribution: 'temurin'
-          cache: gradle
+          java-version: '17'
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-
+        
       - name: Build with Gradle
-        run: ./gradlew assembleDebug
+        # Menggunakan action khusus gradle untuk menghindari masalah wrapper
+        uses: gradle/gradle-build-action@v2
+        with:
+          arguments: assembleDebug
 
-      # PERUBAHAN UTAMA DI SINI: Ubah v3 menjadi v4
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
