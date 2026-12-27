@@ -1,4 +1,3 @@
-
 name: Build Root APK
 
 on: [push, workflow_dispatch]
@@ -18,14 +17,13 @@ jobs:
           java-version: '17'
 
       - name: Setup Gradle
-        # Langkah ini otomatis menangani download Gradle yang sesuai
+        # Ini akan mendeteksi gradle-wrapper.properties Anda dan menyiapkan lingkungan
         uses: gradle/gradle-build-action@v2
 
-      - name: Make gradlew executable (jika ada)
+      - name: Make gradlew executable
         run: chmod +x ./gradlew || true
 
-      - name: Build with Gradle
-        # Kita gunakan gradle wrapper jika ada, jika tidak Gradle action akan menanganinya
+      - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
